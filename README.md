@@ -77,7 +77,7 @@ Alternativa: com o Firebase CLI (`npm i -g firebase-tools`), `firebase login`, `
 
 ## Dentro do Froq (aba Atividades)
 
-A Mesa também abre dentro do [Froq](https://froq.onrender.com), na aba **Atividades** de um canal, de uma chamada ou
+A Mesa também abre dentro do [Froq](https://froq.tech), na aba **Atividades** de um canal, de uma chamada ou
 de uma conversa privada. Aberta assim (o Froq passa `?froq=<endereço do Froq>`), **é a mesma Mesa do navegador**:
 
 - **mesmo banco e mesmas contas** (Firebase): cada um entra com a sua conta da Mesa (na primeira vez em cada
@@ -85,6 +85,8 @@ de uma conversa privada. Aberta assim (o Froq passa `?froq=<endereço do Froq>`)
 - quem abriu a atividade escolhe a mesa, e todo mundo com a Mesa aberta no canal vai para ela junto
   (`js/net/froq.js` é só a ponte dessa sessão com a página do Froq);
 - no app do Froq para computador, o login com o Google pode não abrir (a janela é bloqueada): use e-mail e senha.
+
+O Froq abre **este site** (`https://enricodigioia.github.io/VTT/`), sem cópia do código: o que for publicado aqui já vale lá dentro.
 
 Só os endereços da lista `froqOrigins` em `js/config.js` podem abrir a Mesa nesse modo. Fora do Froq, nada muda.
 

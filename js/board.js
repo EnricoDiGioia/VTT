@@ -92,12 +92,19 @@ export function initBoard(el) {
 
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Mesmo tamanho: nada a fazer (mudar canvas.width apaga o desenho, mesmo com o mesmo valor).
+  if (r.width === W && r.height === H && nextDpr === dpr) return;
+  const hadSize = W > 0;
+  dpr = nextDpr;
   W = r.width; H = r.height;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
   if (needFit && W > 0 && scene()) { needFit = false; fit(); }
-  requestDraw();
+  // Redesenha já: mudar o tamanho apaga o canvas, e esperar o próximo quadro deixava ele preto por um
+  // instante (piscava ao redimensionar, ex.: o cabeçalho do Froq aparecendo e sumindo).
+  // (Na primeira vez, ao abrir, espera o quadro: o resto da Mesa ainda está ligando.)
+  if (!document.hidden && hadSize && W > 0) draw(); else requestDraw();
 }
 
 export function fit() {
