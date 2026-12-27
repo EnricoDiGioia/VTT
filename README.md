@@ -77,7 +77,7 @@ Alternativa: com o Firebase CLI (`npm i -g firebase-tools`), `firebase login`, `
 
 ## Dentro do Froq (aba Atividades)
 
-A Mesa também abre dentro do [Froq](https://froq.onrender.com), na aba **Atividades** de um canal, de uma chamada ou
+A Mesa também abre dentro do [Froq](https://froq.tech), na aba **Atividades** de um canal, de uma chamada ou
 de uma conversa privada. Aberta assim (o Froq passa `?froq=<endereço do Froq>`), ela usa o backend `js/net/froq.js`:
 
 - **sem login**: quem entra é a pessoa logada no Froq;

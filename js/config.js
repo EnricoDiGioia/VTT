@@ -14,6 +14,7 @@ export const firebaseConfig = {
 // Endereços do Froq que podem abrir a Mesa dentro da aba Atividades (?froq=<endereço>).
 // Aberta por um deles, a Mesa usa a conta e o servidor do Froq no lugar do Firebase.
 export const froqOrigins = [
+  'https://froq.tech',
   'https://froq.onrender.com',
   'http://localhost:5173', // npm run dev do Froq
   'http://localhost:5174', // testes de ponta a ponta do Froq

@@ -203,11 +203,28 @@ export function createFroqBackend(parentOrigin) {
     for (const [path, value] of disconnectOps) send({ op: 'ondc', path, value });
   }
 
+  // Tema do Froq: a Mesa usa as cores que a pessoa escolheu lá (e troca junto). Só aceita #rrggbb.
+  const THEME_VARS = {
+    bg: '--bg', bg2: '--bg2', bg3: '--bg3', bg4: '--bg4', hover: '--hover', line: '--line', stage: '--stage',
+    tx: '--tx', tx2: '--tx2', tx3: '--tx3', acc: '--acc', acc2: '--acc2', onAcc: '--on-acc', accSoft: '--acc-soft',
+    red: '--red', green: '--green',
+  };
+  function applyTheme(t) {
+    if (!t || typeof t !== 'object') return;
+    const root = document.documentElement.style;
+    for (const [key, cssVar] of Object.entries(THEME_VARS)) {
+      const v = t[key];
+      if (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) root.setProperty(cssVar, v);
+    }
+    if (t.scheme === 'light' || t.scheme === 'dark') root.setProperty('color-scheme', t.scheme);
+  }
+
   addEventListener('message', (e) => {
     if (e.source !== window.parent || e.origin !== parentOrigin) return;
     const d = e.data;
     if (!d || d.froq !== 1) return;
     if (d.type === 'init') {
+      applyTheme(d.theme);
       user = { uid: String(d.user.id), name: String(d.user.name || 'Jogador').slice(0, 24), email: null, guest: false, provider: 'froq' };
       session = d.session || null;
       initResolve?.(user);
@@ -215,7 +232,8 @@ export function createFroqBackend(parentOrigin) {
     } else if (d.type === 'session') {
       session = d.session || null;
       for (const fn of sessionListeners) { try { fn(session); } catch (err) { console.error(err); } }
-    } else if (d.type === 'db') onServer(d.msg);
+    } else if (d.type === 'theme') applyTheme(d.theme);
+    else if (d.type === 'db') onServer(d.msg);
     else if (d.type === 'db-reset') reset();
   });
 
