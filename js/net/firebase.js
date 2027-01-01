@@ -21,7 +21,7 @@ function traduz(e) {
   if (e?.code === 'auth/unauthorized-domain') return `Este endereço (${location.hostname}) não está autorizado. Adicione-o no Firebase em Authentication → Configurações → Domínios autorizados.`;
   return ERROS[e?.code] || e?.message || String(e);
 }
-const wrap = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { throw new Error(traduz(e)); } };
+const wrap = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { if (e?.code === 'google-no-froq') throw e; throw new Error(traduz(e)); } };
 
 export async function createFirebaseBackend(config) {
   const [{ initializeApp }, A, db] = await Promise.all([
@@ -63,7 +63,7 @@ export async function createFirebaseBackend(config) {
         } catch (e) {
           const blocked = e?.code === 'auth/popup-blocked' || e?.code === 'auth/operation-not-supported-in-this-environment';
           // Dentro do Froq (num iframe) não dá para redirecionar para o Google: ele não abre dentro de outra página.
-          if (blocked && window.parent !== window) throw new Error('O login com o Google não abriu aqui (o app bloqueou a janela). Entre com e-mail e senha, ou como convidado, ou abra o Froq pelo navegador.');
+          if (blocked && window.parent !== window) throw Object.assign(new Error('O login com o Google não funcionou aqui dentro.'), { code: 'google-no-froq' });
           // celular costuma bloquear pop-up: usa redirecionamento (a página recarrega já logada)
           if (blocked) {
             await A.signInWithRedirect(auth, prov);

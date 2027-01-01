@@ -75,7 +75,14 @@ function bindAuth() {
     $('#au-go').textContent = authMode === 'up' ? 'Criar conta' : 'Entrar';
     $('#au-pass').autocomplete = authMode === 'up' ? 'new-password' : 'current-password';
   }));
-  $('#au-google').addEventListener('click', (e) => busyBtn(e.currentTarget, async () => { await login('google'); afterLogin(); }));
+  $('#au-google').addEventListener('click', (e) => busyBtn(e.currentTarget, async () => {
+    try { await login('google'); } catch (err) {
+      // No app do Froq a janela do Google abre no navegador e a resposta não volta: dá para entrar na mesma conta com senha.
+      if (err.code === 'google-no-froq') $('#lb-mode').innerHTML = '<b>O Google não funciona aqui dentro.</b> Pode fechar a janela que abriu. Para entrar na mesma conta, escreva acima o seu e-mail do Google, toque em “Esqueci a senha”, crie uma senha pelo link do e-mail e entre com ela. As suas mesas continuam as mesmas.';
+      throw err;
+    }
+    afterLogin();
+  }));
   const goEmail = () => busyBtn($('#au-go'), async () => {
     const email = $('#au-email').value, pass = $('#au-pass').value;
     if (!email) { $('#au-email').focus(); throw new Error('Digite seu e-mail.'); }
